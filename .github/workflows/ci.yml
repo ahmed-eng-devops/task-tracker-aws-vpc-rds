@@ -49,12 +49,12 @@ jobs:
 
       - name: Setup SSH
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null
-          ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
-
+          mkdir -p ~/.ssh && echo "STEP 1 OK: mkdir"
+          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/deploy_key && echo "STEP 2 OK: wrote key file"
+          chmod 600 ~/.ssh/deploy_key && echo "STEP 3 OK: chmod"
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null && echo "STEP 4 OK: keygen validated"
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts && echo "STEP 5 OK: keyscan"
+        
       - name: Copy compose file to EC2
         run: scp -i ~/.ssh/deploy_key docker-compose.prod.yml ubuntu@${{ secrets.EC2_HOST }}:~/task-tracker-aws-vpc-rds/docker-compose.prod.yml
 
