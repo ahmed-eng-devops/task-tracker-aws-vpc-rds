@@ -1,0 +1,11 @@
+services:
+  api:
+    image: 284197158568.dkr.ecr.ap-southeast-2.amazonaws.com/task-tracker-api:${TAG:-latest}
+    environment:
+      DB_HOST: task-tracker-db.czgy8mkgmgd2.ap-southeast-2.rds.amazonaws.com
+      DB_PORT: 5432
+      DB_NAME: tasks_db
+      DB_USER: taskadmin
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8000:8000"
